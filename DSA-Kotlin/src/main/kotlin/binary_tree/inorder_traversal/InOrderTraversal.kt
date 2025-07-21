@@ -1,5 +1,7 @@
 package org.example.binary_tree.inorder_traversal
 
+import java.util.Stack
+
 /**
  * Binary Tree InOrder Traversal
  */
@@ -39,5 +41,42 @@ class Solution {
         getInOrderList(root.left, result)
         root.`val`.let { result.add(it) }
         getInOrderList(root.right, result)
+    }
+}
+
+/**
+ * Iterative approach
+ *
+ * Complexity Analysis
+ *
+ * Time complexity: O(n)
+ * Space complexity: O(n)
+ */
+
+class TreeNodeWithStatus(var treeNode: TreeNode, var isProcessed: Boolean)
+
+class SolutionIterative {
+    fun inorderTraversal(root: TreeNode?): List<Int> {
+        val result = mutableListOf<Int>()
+        if (root == null) {
+            return result
+        }
+        val treeNode = TreeNodeWithStatus(root, false)
+        val stack = Stack<TreeNodeWithStatus>()
+        stack.push(treeNode)
+
+        while (stack.isNotEmpty()) {
+            val item = stack.pop()
+
+            if (item.isProcessed) {
+                result.add(item.treeNode.`val`)
+            } else {
+                item.isProcessed = true
+                item.treeNode.right?.let { stack.push(TreeNodeWithStatus(it, false)) }
+                stack.push(item)
+                item.treeNode.left?.let { stack.push(TreeNodeWithStatus(it, false)) }
+            }
+        }
+        return result
     }
 }
