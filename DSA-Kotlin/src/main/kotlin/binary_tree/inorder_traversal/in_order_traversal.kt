@@ -22,11 +22,6 @@ fun main() {
  * The worst case space required is O(n), and in the average case it's O(logn) where n is number of nodes.
  */
 
-class TreeNode(var `val`: Int) {
-    var left: TreeNode? = null
-    var right: TreeNode? = null
-}
-
 class Solution {
     fun inorderTraversal(root: TreeNode?): List<Int> {
         val result = mutableListOf<Int>()
