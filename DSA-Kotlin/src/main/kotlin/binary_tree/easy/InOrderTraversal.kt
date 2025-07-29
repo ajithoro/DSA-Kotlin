@@ -1,4 +1,4 @@
-package org.example.binary_tree.inorder_traversal
+package binary_tree.easy
 
 import java.util.*
 
