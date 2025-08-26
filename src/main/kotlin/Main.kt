@@ -1,5 +1,6 @@
-package org.example
+package org.horo
 
 fun main() {
     println("Hello World!")
 }
+
