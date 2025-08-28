@@ -1,16 +1,28 @@
 package leetcode.binary_tree.easy
 
 import common.binary_tree.TreeNode
-import java.util.*
+import common.binary_tree.getBinaryTree
+import java.util.Stack
 
 fun main() {
+    println(inorderTraversalRecursive(getBinaryTree(emptyList())))
+    println(inorderTraversalRecursive(getBinaryTree(listOf(null))))
+    println(inorderTraversalRecursive(getBinaryTree(listOf(1, null, 2, 3))))
+    println(inorderTraversalRecursive(getBinaryTree(listOf(1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9))))
 
+    println(inorderTraversalIterative(getBinaryTree(emptyList())))
+    println(inorderTraversalIterative(getBinaryTree(listOf(null))))
+    println(inorderTraversalIterative(getBinaryTree(listOf(1, null, 2, 3))))
+    println(inorderTraversalIterative(getBinaryTree(listOf(1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9))))
+
+    println(inorderTraversalMorrisTraversal(getBinaryTree(emptyList())))
+    println(inorderTraversalMorrisTraversal(getBinaryTree(listOf(null))))
+    println(inorderTraversalMorrisTraversal(getBinaryTree(listOf(1, null, 2, 3))))
+    println(inorderTraversalMorrisTraversal(getBinaryTree(listOf(1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9))))
 }
 
 /**
  * Recursive approach
- *
- * Complexity Analysis
  *
  * Time complexity: O(n)
  * The time complexity is O(n) because the recursive function is T(n)=2⋅T(n/2)+1.
@@ -19,28 +31,24 @@ fun main() {
  * The worst case space required is O(n), and in the average case it's O(logn) where n is number of nodes.
  */
 
-class Solution {
-    fun inorderTraversal(root: TreeNode?): List<Int> {
-        val result = mutableListOf<Int>()
-        getInOrderList(root, result)
-        return result
+fun inorderTraversalRecursive(root: TreeNode?): List<Int> {
+    val result = mutableListOf<Int>()
+    getInOrderList(root, result)
+    return result
+}
+
+private fun getInOrderList(root: TreeNode?, result: MutableList<Int>) {
+    if (root == null) {
+        return
     }
 
-    fun getInOrderList(root: TreeNode?, result: MutableList<Int>) {
-        if (root == null) {
-            return
-        }
-
-        getInOrderList(root.left, result)
-        root.`val`.let { result.add(it) }
-        getInOrderList(root.right, result)
-    }
+    getInOrderList(root.left, result)
+    result.add(root.`val`)
+    getInOrderList(root.right, result)
 }
 
 /**
  * Iterative approach
- *
- * Complexity Analysis
  *
  * Time complexity: O(n)
  * Space complexity: O(n)
@@ -48,30 +56,28 @@ class Solution {
 
 class TreeNodeWithStatus(var treeNode: TreeNode, var isProcessed: Boolean)
 
-class SolutionIterative {
-    fun inorderTraversal(root: TreeNode?): List<Int> {
-        val result = mutableListOf<Int>()
-        if (root == null) {
-            return result
-        }
-        val treeNode = TreeNodeWithStatus(root, false)
-        val stack = Stack<TreeNodeWithStatus>()
-        stack.push(treeNode)
-
-        while (stack.isNotEmpty()) {
-            val item = stack.pop()
-
-            if (item.isProcessed) {
-                result.add(item.treeNode.`val`)
-            } else {
-                item.isProcessed = true
-                item.treeNode.right?.let { stack.push(TreeNodeWithStatus(it, false)) }
-                stack.push(item)
-                item.treeNode.left?.let { stack.push(TreeNodeWithStatus(it, false)) }
-            }
-        }
+fun inorderTraversalIterative(root: TreeNode?): List<Int> {
+    val result = mutableListOf<Int>()
+    if (root == null) {
         return result
     }
+    val treeNode = TreeNodeWithStatus(root, false)
+    val stack = Stack<TreeNodeWithStatus>()
+    stack.push(treeNode)
+
+    while (stack.isNotEmpty()) {
+        val item = stack.pop()
+
+        if (item.isProcessed) {
+            result.add(item.treeNode.`val`)
+        } else {
+            item.isProcessed = true
+            item.treeNode.right?.let { stack.push(TreeNodeWithStatus(it, false)) }
+            stack.push(item)
+            item.treeNode.left?.let { stack.push(TreeNodeWithStatus(it, false)) }
+        }
+    }
+    return result
 }
 
 /**
@@ -110,36 +116,34 @@ class SolutionIterative {
  * complexity.
  */
 
-class SolutionMorrisTraversal {
-    fun inorderTraversal(root: TreeNode?): List<Int> {
-        val result = mutableListOf<Int>()
-        var current = root
-        var predecessor: TreeNode?
+fun inorderTraversalMorrisTraversal(root: TreeNode?): List<Int> {
+    val result = mutableListOf<Int>()
+    var current = root
+    var predecessor: TreeNode?
 
-        while (current != null) {
-            if (current.left == null) {
-                result.add(current.`val`)
-                current = current.right
+    while (current != null) {
+        if (current.left == null) {
+            result.add(current.`val`)
+            current = current.right
+        } else {
+            predecessor = current.left
+            // Find the rightmost node in the left subtree, or the node that already points to curr
+            while (predecessor?.right != null && predecessor.right != current) {
+                predecessor = predecessor.right
+            }
+
+            if (predecessor?.right == null) {
+                // Establish a temporary thread back to the current node
+                predecessor?.right = current
+                current = current.left
             } else {
-                predecessor = current.left
-                // Find the rightmost node in the left subtree, or the node that already points to curr
-                while (predecessor?.right != null && predecessor.right != current) {
-                    predecessor = predecessor.right
-                }
-
-                if (predecessor?.right == null) {
-                    // Establish a temporary thread back to the current node
-                    predecessor?.right = current
-                    current = current.left
-                } else {
-                    // The thread already exists, which means we've returned to curr after visiting left subtree
-                    predecessor.right = null // Restore the tree
-                    result.add(current.`val`) // Add the current node to result
-                    current = current.right // Move to the right subtree
-                }
+                // The thread already exists, which means we've returned to curr after visiting left subtree
+                predecessor.right = null // Restore the tree
+                result.add(current.`val`) // Add the current node to result
+                current = current.right // Move to the right subtree
             }
         }
-
-        return result
     }
+
+    return result
 }

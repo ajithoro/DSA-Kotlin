@@ -5,9 +5,8 @@ import common.binary_tree.getBinaryTree
 import kotlin.math.max
 
 fun main() {
-    val binaryTree = getBinaryTree(listOf(3, 9, 20, null, null, 15, 7))
-    binaryTree.toString()
-    println(maxDepth(binaryTree))
+    println(maxDepth(getBinaryTree(listOf(3, 9, 20, null, null, 15, 7))))
+    println(maxDepth(getBinaryTree(listOf(1, null, 2))))
 }
 
 /**
