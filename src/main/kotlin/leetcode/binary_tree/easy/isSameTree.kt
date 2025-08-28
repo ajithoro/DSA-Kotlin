@@ -1,9 +1,8 @@
-package binary_tree.easy
+package leetcode.binary_tree.easy
 
-/**
- * 100. Same Tree
- * https://leetcode.com/problems/same-tree/description/
- */
+import common.binary_tree.TreeNode
+import common.binary_tree.getBinaryTree
+
 fun main() {
     println(isSameTree(getBinaryTree(listOf(1, 2, 3)), getBinaryTree(listOf(1, 2, 3))))
     println(isSameTree(getBinaryTree(listOf(1, 2)), getBinaryTree(listOf(1, null, 2))))

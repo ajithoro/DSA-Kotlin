@@ -1,10 +1,28 @@
-package binary_tree.easy
+package common.binary_tree
 
 import java.util.LinkedList
 
 class TreeNode(var `val`: Int) {
     var left: TreeNode? = null
     var right: TreeNode? = null
+
+    override fun toString(): String {
+        val queue = LinkedList<TreeNode?>()
+        queue.add(this)
+        val stringBuilder = StringBuilder()
+        while (queue.isNotEmpty()) {
+            val treeNode = queue.poll()
+            if (treeNode?.left != null || treeNode?.right != null) {
+                queue.add(treeNode.left)
+                queue.add(treeNode.right)
+            } else if (queue.peek()?.left != null || queue.peek()?.right != null) {
+                queue.add(null)
+                queue.add(null)
+            }
+            stringBuilder.append(if (queue.isNotEmpty()) "${treeNode?.`val`}, " else "${treeNode?.`val`}")
+        }
+        return stringBuilder.toString()
+    }
 }
 
 fun getBinaryTree(list: List<Int?>): TreeNode? {
@@ -28,25 +46,4 @@ fun getBinaryTree(list: List<Int?>): TreeNode? {
         }
     }
     return nodeList[0]
-}
-
-fun TreeNode?.toString() {
-    if (this == null) {
-        println(null)
-    }
-    val queue = LinkedList<TreeNode?>()
-    queue.add(this)
-    val stringBuilder = StringBuilder()
-    while (queue.isNotEmpty()) {
-        val treeNode = queue.poll()
-        if (treeNode?.left != null || treeNode?.right != null) {
-            queue.add(treeNode.left)
-            queue.add(treeNode.right)
-        } else if (queue.peek()?.left != null || queue.peek()?.right != null) {
-            queue.add(null)
-            queue.add(null)
-        }
-        stringBuilder.append(if (queue.isNotEmpty()) "${treeNode?.`val`}, " else "${treeNode?.`val`}")
-    }
-    println(stringBuilder.toString())
 }

@@ -1,11 +1,8 @@
-package binary_tree.easy
+package leetcode.binary_tree.easy
 
+import common.binary_tree.TreeNode
+import common.binary_tree.getBinaryTree
 import kotlin.math.max
-
-/**
- * 104. Maximum Depth of Binary Tree
- * https://leetcode.com/problems/maximum-depth-of-binary-tree/description/
- */
 
 fun main() {
     val binaryTree = getBinaryTree(listOf(3, 9, 20, null, null, 15, 7))

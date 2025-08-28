@@ -1,11 +1,8 @@
-package binary_tree.easy
+package leetcode.binary_tree.easy
 
+import common.binary_tree.TreeNode
 import java.util.*
 
-/**
- * 94. Binary Tree Inorder Traversal
- * @see (https://leetcode.com/problems/binary-tree-inorder-traversal/description/?source=submission-ac)
- */
 fun main() {
 
 }
