@@ -1,6 +1,6 @@
 package org.horo.gfg.binary_search_trees
 
-import org.horo.common.BstNode
+import org.horo.common.binary_search_trees.BstNode
 
 fun main() {
     println(getBstFromSortedListRecursive(emptyList()).toString())
@@ -26,7 +26,7 @@ fun getBstFromSortedListRecursive(list: List<Int>): BstNode? {
     return getBstFromSortedList(list, 0, list.lastIndex)
 }
 
-fun getBstFromSortedList(list: List<Int>, start: Int, end: Int): BstNode? {
+private fun getBstFromSortedList(list: List<Int>, start: Int, end: Int): BstNode? {
     if (start > end) {
         return null
     }
