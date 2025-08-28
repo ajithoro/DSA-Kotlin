@@ -1,7 +1,8 @@
 package org.horo.gfg.binary_tree
 
-import common.binary_tree.TreeNode
-import common.binary_tree.getBinaryTree
+import org.horo.common.binary_tree.TreeNode
+import org.horo.common.binary_tree.getBinaryTree
+
 
 fun main() {
     println(levelOrderTraversalRecursive(getBinaryTree(emptyList())))

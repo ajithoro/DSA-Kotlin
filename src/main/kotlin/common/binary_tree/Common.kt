@@ -1,6 +1,6 @@
-package common.binary_tree
+package org.horo.common.binary_tree
 
-import java.util.*
+import java.util.LinkedList
 
 class TreeNode(var `val`: Int) {
     var left: TreeNode? = null

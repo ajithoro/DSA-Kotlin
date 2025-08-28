@@ -82,4 +82,22 @@ changes by allowing users to selectively discard edits or unstage files.
 | `git commit --amend`            | Amend the Commit: Run:                             |
 | `git commit --amend --no-edit`	 | Amend the commit with no changes in commit message |
 
-## Rebase && cherry-pick & Stash
+## Stash
+| COMMAND                         | DESCRIPTION                                                                      |
+|---------------------------------|----------------------------------------------------------------------------------|
+| `git stash`                     | Stashes your changes and reverts the working directory to match the last commit. |
+| `git stash push -m "message"`   | Stashes changes with a descriptive message for easier identification later.      |
+| `git stash list`                | Lists all stashed changes, showing their names and messages.                     |
+| `git stash apply`               | Reapplies the most recent stash without removing it from the stash list.         |
+| `git stash pop`                 | Reapplies the most recent stash and removes it from the stash list.              |
+| `git stash branch <branchname>` | Creates a new branch from the stashed changes.                                   |
+
+- When you run git stash, it saves both staged and unstaged changes. However, untracked files are not stashed by default. To include untracked files, use:
+  `git stash -u` or `git stash push -u`
+- You can view the details of a specific stash with:
+  `git stash show` (for a summary)
+  `git stash show -p` (for a detailed diff)
+- To remove a specific stash, use:
+  `git stash drop stash@{n}` (where n is the stash index)
+
+## Rebase && cherry-pick
