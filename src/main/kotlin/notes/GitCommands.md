@@ -10,15 +10,16 @@
 
 ## Basic Commands
 
-| COMMAND	                 | DESCRIPTION                                   |
-|--------------------------|-----------------------------------------------|
-| `git init`               | Initializes a new Git repository.             |
-| `git clone <url>`	       | Copies an existing repository from a URL.     |
-| `git add <file>`	        | Stages changes to a specific file.            |
-| `git add .`	             | Stages all changes in the current directory.  |
-| `git commit -m "<msg>"`	 | Commits staged changes with a message.        |
-| `git status`	            | Displays the status of the working directory. |
-| `git log`	               | Shows the commit history.                     |
+| COMMAND                 | DESCRIPTION                                                                                     |
+|-------------------------|-------------------------------------------------------------------------------------------------|
+| `git init`              | Initializes a new Git repository.                                                               |
+| `git clone <url>`       | Copies an existing repository from a URL.                                                       |
+| `git add <file>`        | Stages changes to a specific file.                                                              |
+| `git add .`             | Stages all changes in the current directory.                                                    |
+| `git commit -m "<msg>"` | Commits staged changes with a message.                                                          |
+| `git status`            | Displays the state of the working directory and staging area, including which files are staged. |
+| `git log`               | Shows the commit history.                                                                       |
+| `git blame <file>`      | Displays who changed each line in a file.                                                       |
 
 ## Branching and Merging
 
@@ -36,12 +37,15 @@
 | `git push <remote> <branch>`	  | Pushes local changes to the remote repository.         |
 | `git pull <remote> <branch>`	  | Fetches and merges changes from the remote repository. |
 
-## Inspection and Comparison
+## Difference
 
-| COMMAND	            | DESCRIPTION                                                      |
-|---------------------|------------------------------------------------------------------|
-| `git diff`	         | Shows changes between the working directory and the last commit. |
-| `git blame <file>`	 | Displays who changed each line in a file.                        |
+| COMMAND                         | DESCRIPTION                                                                               |
+|---------------------------------|-------------------------------------------------------------------------------------------|
+| `git diff`                      | Shows changes between the working directory and the last commit.                          |
+| `git diff --cached`             | Shows the differences between the staged changes and the last commit (HEAD).              |
+| `git diff --staged`             | Synonymous with --cached, it displays the same information.                               |
+| `git diff --name-only --cached` | Lists only the names of the files that have been staged.                                  |
+| `git diff HEAD`                 | Shows all changes made since the last commit, including both staged and unstaged changes. |
 
 ## Methods to Uncommit in Git
 

@@ -2,7 +2,7 @@ plugins {
     id 'org.jetbrains.kotlin.jvm' version '2.1.10'
 }
 
-group = 'org.example'
+group = 'org.horo'
 version = '1.0-SNAPSHOT'
 
 repositories {
