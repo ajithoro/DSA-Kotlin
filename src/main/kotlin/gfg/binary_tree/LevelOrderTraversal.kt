@@ -1,7 +1,7 @@
-package org.horo.gfg.binary_tree
+package gfg.binary_tree
 
-import org.horo.common.binary_tree.TreeNode
-import org.horo.common.binary_tree.getBinaryTree
+import common.binary_tree.TreeNode
+import common.binary_tree.getBinaryTree
 
 
 fun main() {

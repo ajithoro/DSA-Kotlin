@@ -1,4 +1,4 @@
-package org.horo.common.binary_search_tree
+package common.binary_search_tree
 
 class BstNode(val `val`: Int) {
     var left: BstNode? = null

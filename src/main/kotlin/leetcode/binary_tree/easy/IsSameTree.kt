@@ -1,7 +1,7 @@
-package org.horo.leetcode.binary_tree.easy
+package leetcode.binary_tree.easy
 
-import org.horo.common.binary_tree.TreeNode
-import org.horo.common.binary_tree.getBinaryTree
+import common.binary_tree.TreeNode
+import common.binary_tree.getBinaryTree
 import java.util.LinkedList
 
 fun main() {

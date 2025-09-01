@@ -1,7 +1,7 @@
-package org.horo.books.elements_of_programming_interviews.binary_search_tree
+package books.elements_of_programming_interviews.binary_search_tree
 
-import org.horo.common.binary_search_tree.BstNode
-import org.horo.gfg.binary_search_tree.getBstFromSortedListRecursive
+import common.binary_search_tree.BstNode
+import gfg.binary_search_tree.getBstFromSortedListRecursive
 
 fun main() {
     println(searchBst(getBstFromSortedListRecursive(emptyList()), 2).toString())

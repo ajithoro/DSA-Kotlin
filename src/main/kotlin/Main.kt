@@ -1,5 +1,3 @@
-package org.horo
-
 fun main() {
     val result = """
     """.trimIndent().split("\n").joinToString("\n") { it.removeDuplicateWhiteSpace() }

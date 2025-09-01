@@ -1,4 +1,4 @@
-package org.horo.common.binary_tree
+package common.binary_tree
 
 import java.util.LinkedList
 

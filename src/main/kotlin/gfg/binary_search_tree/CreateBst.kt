@@ -1,6 +1,6 @@
-package org.horo.gfg.binary_search_tree
+package gfg.binary_search_tree
 
-import org.horo.common.binary_search_tree.BstNode
+import common.binary_search_tree.BstNode
 
 fun main() {
     println(getBstFromSortedListRecursive(emptyList()).toString())
