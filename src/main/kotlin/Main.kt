@@ -7,3 +7,9 @@ fun main() {
 fun String.removeDuplicateWhiteSpace(): String {
     return this.replace("\\s+".toRegex(), " ")
 }
+
+fun createTableWith3Column(tableString: String): String {
+    return (("| $tableString").replace("\t", " | ")
+        .replace("\n", " |\n| ") + " |")
+        .replaceFirst("\n", "\n|---|---|---|\n")
+}

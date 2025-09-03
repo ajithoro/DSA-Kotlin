@@ -39,13 +39,16 @@
 
 ## Difference
 
-| COMMAND                         | DESCRIPTION                                                                               |
-|---------------------------------|-------------------------------------------------------------------------------------------|
-| `git diff`                      | Shows changes between the working directory and the last commit.                          |
-| `git diff --cached`             | Shows the differences between the staged changes and the last commit (HEAD).              |
-| `git diff --staged`             | Synonymous with --cached, it displays the same information.                               |
-| `git diff --name-only --cached` | Lists only the names of the files that have been staged.                                  |
-| `git diff HEAD`                 | Shows all changes made since the last commit, including both staged and unstaged changes. |
+| COMMAND                             | DESCRIPTION                                                                                                                      |
+|-------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| `git diff`                          | Shows changes between the working directory and the last commit.                                                                 |
+| `git diff --cached`                 | Shows the differences between the staged changes and the last commit (HEAD).                                                     |
+| `git diff --staged`                 | Synonymous with --cached, it displays the same information.                                                                      |
+| `git diff --name-only --cached`     | Lists only the names of the files that have been staged.                                                                         |
+| `git diff HEAD`                     | Shows all changes made since the last commit, including both staged and unstaged changes.                                        |
+| `git diff HEAD^ HEAD`               | This command compares the most recent commit (HEAD) with its parent (HEAD^), showing what has changed between these two commits. |
+| `git show`                          | This command displays the changes introduced in the last commit along with the commit message and other metadata.                |
+| `git diff HEAD^ HEAD -- <filename>` | Replace <filename> with the name of the file you want to check.                                                                  |
 
 ## Methods to Uncommit in Git
 
@@ -103,5 +106,84 @@ changes by allowing users to selectively discard edits or unstage files.
   `git stash show -p` (for a detailed diff)
 - To remove a specific stash, use:
   `git stash drop stash@{n}` (where n is the stash index)
+
+## Squash
+### How to Squash Commits
+Using Interactive Rebase
+
+Start Interactive Rebase: Use the command to initiate the rebase for the last few commits you want to squash.
+```
+git rebase -i HEAD~<number_of_commits>
+```
+Replace <number_of_commits> with the number of commits you want to combine.
+Edit the Commit List: 
+In the editor that opens, change the word pick to squash (or s) for the commits you want to combine, except for the first one.
+Save and Exit: 
+Save the changes and exit the editor. Git will then prompt you to enter a new commit message for the squashed commit.
+
+### Using Merge with Squash
+
+Checkout to the Target Branch: Switch to the branch you want to merge into.
+```
+git checkout <target_branch>
+```
+Perform the Squash Merge: Use the following command to squash the commits from the feature branch into a single commit.
+```
+git merge --squash <feature_branch>
+```
+Commit the Changes: Finally, commit the changes with a suitable message.
+```
+git commit -m "Squashed commit from <feature_branch>"
+```
+
+## Rebase
+**Overview of Git Rebase**
+
+Git rebase is a command used to integrate changes from one branch into another by moving or combining a sequence of commits to a new base commit. This process helps maintain a clean, linear project history.
+
+**Key Features of Git Rebase**
+
+Linear History: 
+
+Rebasing creates a straight line of commits, making it easier to navigate the project history.
+
+
+Conflict Resolution: 
+
+When conflicts arise, you can resolve them at the commit level during the rebase process.
+Rewrites History: Rebasing creates new commits, which can make it appear as if you started your branch from a different commit.
+
+Types of Git Rebase
+
+**Standard Rebase**
+
+Moves or combines commits from one branch onto another base commit.
+Typically used to update a feature branch with changes from the main branch.
+
+**Interactive Rebase**
+
+Allows you to edit, reorder, or squash commits before merging.
+Useful for tidying up commit history before pushing changes.
+### How to Use Git Rebase
+Fetch the latest changes from the target branch:
+
+```git fetch origin main```
+
+Check out your branch:
+
+```git checkout my-branch```
+
+Rebase your branch onto the target branch:
+
+```git rebase origin/main```
+
+Resolve any conflicts that arise during the rebase process.
+Continue the rebase after resolving conflicts:
+
+```git rebase --continue```
+
+Force push your changes to the remote repository:
+
+```git push origin my-branch --force-with-lease```
 
 ## Rebase && cherry-pick
