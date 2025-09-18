@@ -186,4 +186,40 @@ Force push your changes to the remote repository:
 
 ```git push origin my-branch --force-with-lease```
 
-## Rebase && cherry-pick
+## Branch
+### Overview of the Git Branch Command
+The `git branch` command is essential for managing branches in Git, allowing users to create, list, rename, and delete branches. Branches are crucial for developing features or fixing bugs without affecting the main codebase.
+- 
+| COMMAND                           | DESCRIPTION                                                     |
+|-----------------------------------|-----------------------------------------------------------------|
+| `git branch <branch-name>`        | To create a new branch, use:                                    |
+| `git checkout -b <branch-name>`   | To create and switch to a new branch in one command, use:       |
+| `git branch`                      | To see all local branches, run:                                 |
+| `git branch -r`                   | To view remote branches, use:                                   |
+| `git branch -a`                   | To see both local and remote branches, run:                     |
+| `git branch -m <new-branch-name>` | To rename the current branch, use:                              |
+| `git branch -d <branch-name>`     | To delete a local branch, use:                                  |
+| `git branch -D <branch-name>`     | To force delete a branch, even if it has unmerged changes, use: |
+
+### Best Practices
+- Name branches descriptively to reflect their purpose (e.g., feature-login, bugfix-header).
+- Keep branches short-lived; merge them back into the main branch as soon as the work is complete to maintain a clean project history.
+
+## Cherry-pick
+### Overview of Git Cherry-Pick
+The git cherry-pick command allows you to apply specific commits from one branch to another without merging the entire branch. This is useful for selectively integrating changes, such as bug fixes or features, into your current working branch.
+
+| COMMAND                                                  | DESCRIPTION                                                                                                                                              |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `git cherry-pick <commit-hash>`                          | To cherry-pick a single commit, use the following command: `<commit-hash>`: The unique identifier (SHA-1 hash) of the commit you want to apply.          |
+| `git cherry-pick <commit-hash-1> <commit-hash-2>`        | You can also cherry-pick multiple commits by specifying their hashes:                                                                                    |
+| `git cherry-pick <start-commit-hash>..<end-commit-hash>` | Alternatively, to cherry-pick a range of commits, use:                                                                                                   |
+| `git cherry-pick -m <parent-number> <merge-commit-hash>` | To cherry-pick a merge commit, you need to specify the parent commit you want to use as the mainline:                                                    |
+| `git cherry-pick --continue`                             | If conflicts arise during the cherry-pick process, Git will notify you. You can resolve conflicts manually, stage the resolved files, and continue with: |
+| `git cherry-pick --abort`                                | To abort the cherry-pick, use:                                                                                                                           |
+
+### Best Practices
+- Use cherry-pick sparingly, as it can create duplicate commits and complicate project history.
+- Prefer traditional merges or rebases when possible, reserving cherry-pick for specific scenarios like backporting bug fixes or applying hotfixes.
+
+## Patches
