@@ -66,6 +66,15 @@ class BTreeNodeWithParent(`val`: Int) : TreeNode(`val`) {
         }
         return valueList.joinToString("->")
     }
+
+    override fun equals(other: Any?): Boolean {
+        if (other !is BTreeNodeWithParent) return false
+        if (this === other) return true
+        if (this.`val` != other.`val`) return false
+        if (this.left != other.left) return false
+        if (this.right != other.right) return false
+        return this.parent == other.parent
+    }
 }
 
 fun getDepthOfBinaryTree(root: TreeNode?): Int {
@@ -88,22 +97,22 @@ fun getTotalNumberOfNodes(root: TreeNode?): Int {
     return numberOfNodesInLeft + numberOfNodesINRight + 1
 }
 
-fun getBinaryTree(list: List<Int?>): TreeNode? {
+fun getBinaryTree(list: List<Int?>): BTreeNode? {
     if (list.isEmpty()) {
         return null
     }
-    val queue = LinkedList<TreeNode>()
-    val rootNode: TreeNode? = list[0]?.let { TreeNode(it) }
+    val queue = LinkedList<BTreeNode>()
+    val rootNode: BTreeNode? = list[0]?.let { BTreeNode(it) }
     rootNode?.let { queue.add(it) }
     for (i in list.indices) {
         val currentNode = queue.poll()
         if (2 * i + 1 <= list.lastIndex) {
-            val node = list[2 * i + 1]?.let { TreeNode(it) }
+            val node = list[2 * i + 1]?.let { BTreeNode(it) }
             currentNode.left = node
             node?.let { queue.add(it) }
         }
         if (2 * i + 2 <= list.lastIndex) {
-            val node = list[2 * i + 2]?.let { TreeNode(it) }
+            val node = list[2 * i + 2]?.let { BTreeNode(it) }
             currentNode?.right = node
             node?.let { queue.add(it) }
         }

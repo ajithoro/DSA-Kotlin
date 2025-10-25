@@ -14,6 +14,10 @@ fun main() {
     println(lcaWithParentNodes(binaryTreeWithParent, node0, node1))
 }
 
+/**
+ * TC: O(h)
+ * SC: O(1)
+ */
 fun lcaWithParentNodes(root: BTreeNodeWithParent?, node0: BTreeNodeWithParent, node1: BTreeNodeWithParent): BTreeNodeWithParent? {
     if (root == null) {
         return null
