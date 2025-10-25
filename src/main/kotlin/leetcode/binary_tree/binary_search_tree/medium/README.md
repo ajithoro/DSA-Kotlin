@@ -3,4 +3,6 @@
 - 98\. Validate Binary Search Tree
     - [Code](./IsValidBST.kt)
     - https://leetcode.com/problems/validate-binary-search-tree/description/
-
+- 235\. Lowest Common Ancestor of a Binary Search Tree
+    - [Code](./LCAInBST.kt)
+    - https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/
