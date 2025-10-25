@@ -1,16 +1,13 @@
 package common.binary_tree
 
 import java.util.LinkedList
+import kotlin.math.max
+import kotlin.math.pow
 
 fun main() {
-    val binaryTree0 = getBinaryTree(listOf(1, 2, 3, 4, 5, 6, 7))
-    val binaryTree1 = getBinaryTree(listOf(1, 2, 3, 4, 5, 6, 7))
-    val node0InBinaryTree0= searchKeyInBinaryTree(binaryTree0, 3)
-    val node1InBinaryTree0= searchKeyInBinaryTree(binaryTree0, 4)
-
-    val node0InBinaryTree1= searchKeyInBinaryTree(binaryTree1, 3)
-    println(node0InBinaryTree0 == node1InBinaryTree0) // should print false
-    println(node0InBinaryTree0 == node0InBinaryTree1) // should print false? : structural equality, its structurally equal
+    val binaryTreeWithParent = getBinaryTreeWithParent(listOf(6, 271, 561, 28, 0, null, 3, null, null, null, null, 17, null))
+    println(binaryTreeWithParent)
+    println(getTotalNumberOfNodes(binaryTreeWithParent))
 }
 
 class TreeNode(var `val`: Int) {
@@ -44,6 +41,52 @@ class TreeNode(var `val`: Int) {
     }
 }
 
+class TreeNodeWithParent(val `val`: Int) {
+    var left: TreeNodeWithParent? = null
+    var right: TreeNodeWithParent? = null
+    var parent: TreeNodeWithParent? = null
+
+    override fun toString(): String {
+        val valueList = mutableListOf<Int?>()
+        val queue = LinkedList<TreeNodeWithParent?>()
+        queue.add(this)
+        while (queue.isNotEmpty()) {
+            val treeNode = queue.poll()
+            treeNode?.let {
+                valueList.add(it.`val`)
+                queue.add(it.left)
+                queue.add(it.right)
+            } ?: run {
+                valueList.add(null)
+            }
+        }
+        while (valueList.isNotEmpty() && valueList.last() == null) {
+            valueList.removeLast()
+        }
+        return valueList.joinToString("->")
+    }
+}
+
+fun getDepthOfBinaryTree(root: TreeNodeWithParent?): Int {
+    if (root == null) {
+        return -1
+    }
+    val leftSubtreeDepth = getDepthOfBinaryTree(root.left)
+    val rightSubtreeDepth = getDepthOfBinaryTree(root.right)
+
+    return max(leftSubtreeDepth, rightSubtreeDepth) + 1
+}
+
+fun getTotalNumberOfNodes(root: TreeNodeWithParent?): Int {
+    if (root == null) {
+        return 0
+    }
+    val numberOfNodesInLeft = getTotalNumberOfNodes(root.left)
+    val numberOfNodesINRight = getTotalNumberOfNodes(root.right)
+
+    return numberOfNodesInLeft + numberOfNodesINRight + 1
+}
+
 fun getBinaryTree(list: List<Int?>): TreeNode? {
     if (list.isEmpty()) {
         return null
@@ -66,6 +109,42 @@ fun getBinaryTree(list: List<Int?>): TreeNode? {
     }
 
     return rootNode
+}
+
+fun getBinaryTreeWithParent(list: List<Int?>): TreeNodeWithParent? {
+    if (list.isEmpty()) {
+        return null
+    }
+    val queue = LinkedList<TreeNodeWithParent>()
+    var root: TreeNodeWithParent? = null
+    list[0]?.let {
+        root = TreeNodeWithParent(it)
+        queue.add(root)
+    }
+    var i = 0
+    while (queue.isNotEmpty()) {
+        val treeNode = queue.poll()
+        val leftChildIndex = 2 * i + 1
+        val rightChildIndex = 2 * i + 2
+        if (leftChildIndex <= list.lastIndex) {
+            list[leftChildIndex]?.let {
+                val leftChild = TreeNodeWithParent(it)
+                treeNode.left = leftChild
+                leftChild.parent = treeNode
+                queue.add(leftChild)
+            }
+        }
+        if (rightChildIndex <= list.lastIndex) {
+            list[rightChildIndex]?.let {
+                val rightChild = TreeNodeWithParent(it)
+                treeNode.right = rightChild
+                rightChild.parent = treeNode
+                queue.add(rightChild)
+            }
+        }
+        i++
+    }
+    return root
 }
 
 fun searchKeyInBinaryTree(root: TreeNode?, key: Int): TreeNode? {
