@@ -1,9 +1,9 @@
 package books.elements_of_programming_interviews.binary_tree
 
 import common.binary_tree.TreeNode
+import common.binary_tree.getBinaryTree
 
 fun main() {
-    /* TODO:Refactor this
     val symmetricBinaryTree = getBinaryTree(
         listOf(
             314,
@@ -51,7 +51,6 @@ fun main() {
     println(isSymmetric(symmetricBinaryTree))
     println(isSymmetric(notSymmetricBinaryTree0))
     println(isSymmetric(notSymmetricBinaryTree1))
-    */
 }
 
 /**

@@ -101,20 +101,22 @@ fun getBinaryTree(list: List<Int?>): BTreeNode? {
     if (list.isEmpty()) {
         return null
     }
-    val queue = LinkedList<BTreeNode>()
+    val queue = LinkedList<BTreeNode?>()
     val rootNode: BTreeNode? = list[0]?.let { BTreeNode(it) }
     rootNode?.let { queue.add(it) }
     for (i in list.indices) {
         val currentNode = queue.poll()
-        if (2 * i + 1 <= list.lastIndex) {
-            val node = list[2 * i + 1]?.let { BTreeNode(it) }
-            currentNode.left = node
-            node?.let { queue.add(it) }
+        val leftChildIndex = 2 * i + 1
+        if (leftChildIndex <= list.lastIndex) {
+            val node = list[leftChildIndex]?.let { BTreeNode(it) }
+            currentNode?.left = node
+            queue.add(node)
         }
-        if (2 * i + 2 <= list.lastIndex) {
-            val node = list[2 * i + 2]?.let { BTreeNode(it) }
+        val rightChildIndex = 2 * i + 2
+        if (rightChildIndex <= list.lastIndex) {
+            val node = list[rightChildIndex]?.let { BTreeNode(it) }
             currentNode?.right = node
-            node?.let { queue.add(it) }
+            queue.add(node)
         }
     }
 
@@ -125,36 +127,32 @@ fun getBinaryTreeWithParent(list: List<Int?>): BTreeNodeWithParent? {
     if (list.isEmpty()) {
         return null
     }
-    val queue = LinkedList<BTreeNodeWithParent>()
-    var root: BTreeNodeWithParent? = null
-    list[0]?.let {
-        root = BTreeNodeWithParent(it)
-        queue.add(root)
-    }
-    var i = 0
-    while (queue.isNotEmpty()) {
-        val treeNode = queue.poll()
+    val queue = LinkedList<BTreeNodeWithParent?>()
+    val rootNode: BTreeNodeWithParent? = list[0]?.let { BTreeNodeWithParent(it) }
+    rootNode?.let { queue.add(it) }
+    for (i in list.indices) {
+        val currentNode = queue.poll()
         val leftChildIndex = 2 * i + 1
         val rightChildIndex = 2 * i + 2
         if (leftChildIndex <= list.lastIndex) {
-            list[leftChildIndex]?.let {
-                val leftChild = BTreeNodeWithParent(it)
-                treeNode.left = leftChild
-                leftChild.parent = treeNode
-                queue.add(leftChild)
+            val leftChild = list[leftChildIndex]?.let {
+                BTreeNodeWithParent(it)
             }
+            currentNode?.left = leftChild
+            leftChild?.parent = currentNode
+            queue.add(leftChild)
+
         }
         if (rightChildIndex <= list.lastIndex) {
-            list[rightChildIndex]?.let {
-                val rightChild = BTreeNodeWithParent(it)
-                treeNode.right = rightChild
-                rightChild.parent = treeNode
-                queue.add(rightChild)
+            val rightChild = list[rightChildIndex]?.let {
+                BTreeNodeWithParent(it)
             }
+            currentNode?.right = rightChild
+            rightChild?.parent = currentNode
+            queue.add(rightChild)
         }
-        i++
     }
-    return root
+    return rootNode
 }
 
 fun searchKeyInBinaryTree(root: TreeNode?, key: Int): TreeNode? {
