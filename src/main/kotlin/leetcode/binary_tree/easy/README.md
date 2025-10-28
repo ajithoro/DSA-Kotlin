@@ -12,3 +12,6 @@
 - 226\. Invert Binary Tree
     - [Code](./InvertBinaryTree.kt)
     - https://leetcode.com/problems/invert-binary-tree/
+- 572\. Subtree of Another Tree
+  - [Code](./IsSubtree.kt)
+  - https://leetcode.com/problems/subtree-of-another-tree/

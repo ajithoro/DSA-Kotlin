@@ -2,7 +2,7 @@ package leetcode.binary_tree.easy
 
 import common.binary_tree.TreeNode
 import common.binary_tree.getBinaryTree
-import java.util.LinkedList
+import java.util.*
 
 fun main() {
     println(isSameTree(getBinaryTree(listOf(1, 2, 3)), getBinaryTree(listOf(1, 2, 3))))
@@ -20,7 +20,7 @@ fun main() {
  * Space Complexity: O(h) h: height of the tree
  */
 
-fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
+private fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
     if (p == null && q == null) {
         return true
     } else if (p != null && q != null) {
