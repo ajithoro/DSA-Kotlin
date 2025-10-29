@@ -1,4 +1,4 @@
-package leetcode.binary_tree.binary_search_tree.medium
+package leetcode.binary_search_tree.medium
 
 import common.binary_tree.TreeNode
 import common.binary_tree.getBinaryTree

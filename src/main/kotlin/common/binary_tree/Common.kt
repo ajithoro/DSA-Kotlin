@@ -13,6 +13,26 @@ fun main() {
 open class TreeNode(val `val`: Int) {
     var left: TreeNode? = null
     var right: TreeNode? = null
+
+    override fun toString(): String {
+        val valueList = mutableListOf<Int?>()
+        val queue = LinkedList<TreeNode?>()
+        queue.add(this)
+        while (queue.isNotEmpty()) {
+            val treeNode = queue.poll()
+            treeNode?.let {
+                valueList.add(it.`val`)
+                queue.add(it.left)
+                queue.add(it.right)
+            } ?: run {
+                valueList.add(null)
+            }
+        }
+        while (valueList.isNotEmpty() && valueList.last() == null) {
+            valueList.removeLast()
+        }
+        return valueList.joinToString("->")
+    }
 }
 
 class BTreeNode(`val`: Int) : TreeNode(`val`) {
@@ -47,26 +67,6 @@ class BTreeNode(`val`: Int) : TreeNode(`val`) {
 class BTreeNodeWithParent(`val`: Int) : TreeNode(`val`) {
     var parent: BTreeNodeWithParent? = null
 
-    override fun toString(): String {
-        val valueList = mutableListOf<Int?>()
-        val queue = LinkedList<TreeNode?>()
-        queue.add(this)
-        while (queue.isNotEmpty()) {
-            val treeNode = queue.poll()
-            treeNode?.let {
-                valueList.add(it.`val`)
-                queue.add(it.left)
-                queue.add(it.right)
-            } ?: run {
-                valueList.add(null)
-            }
-        }
-        while (valueList.isNotEmpty() && valueList.last() == null) {
-            valueList.removeLast()
-        }
-        return valueList.joinToString("->")
-    }
-
     override fun equals(other: Any?): Boolean {
         if (other !is BTreeNodeWithParent) return false
         if (this === other) return true
@@ -75,6 +75,45 @@ class BTreeNodeWithParent(`val`: Int) : TreeNode(`val`) {
         if (this.right != other.right) return false
         return this.parent == other.parent
     }
+}
+
+class BTreeNodeWithSize(`val`: Int, var size: Int = 1) : TreeNode(`val`)
+
+fun getBinaryTreeWithSize(list: List<Int?>): BTreeNodeWithSize? {
+    TODO("Refactor this")
+    if (list.isEmpty()) {
+        return null
+    }
+    val queue = LinkedList<BTreeNodeWithSize?>()
+    val rootNode: BTreeNodeWithSize? = list[0]?.let { BTreeNodeWithSize(it) }
+    rootNode?.let { queue.add(it) }
+    for (i in list.indices) {
+        val currentNode = queue.poll()
+        val leftChildIndex = 2 * i + 1
+        val rightChildIndex = 2 * i + 2
+        if (leftChildIndex <= list.lastIndex) {
+            val leftChild = list[leftChildIndex]?.let {
+                BTreeNodeWithSize(it)
+            }
+            currentNode?.left = leftChild
+            if (currentNode != null && leftChild != null) {
+                currentNode.size++
+            }
+            queue.add(leftChild)
+
+        }
+        if (rightChildIndex <= list.lastIndex) {
+            val rightChild = list[rightChildIndex]?.let {
+                BTreeNodeWithSize(it)
+            }
+            currentNode?.right = rightChild
+            if (currentNode != null && rightChild != null) {
+                currentNode.size++
+            }
+            queue.add(rightChild)
+        }
+    }
+    return rootNode
 }
 
 fun getDepthOfBinaryTree(root: TreeNode?): Int {

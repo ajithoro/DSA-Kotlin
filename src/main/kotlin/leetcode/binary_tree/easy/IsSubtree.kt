@@ -13,6 +13,8 @@ fun main() {
 
 /**
  * Note: tree can have multiple equal keys
+ * TC: O(n)
+ * SC: O(h)
  */
 fun isSubtree(root: TreeNode?, subRoot: TreeNode?): Boolean {
     if (root == null && subRoot == null) {
