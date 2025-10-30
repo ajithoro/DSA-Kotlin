@@ -9,6 +9,7 @@
 - 9.6 [Find a root to leaf path with specified sum](./9.6.kt)
 - 9.7 [Implement an inorder traversal without recursion](./9.7.kt)
 - 9.8 [Compute the kth node in an inOrder traversal](./9.8.kt)
+- 9.11 [Reconstruct a binary tree from traversal data](./9.11.kt)
 ---
 - TODO()
 - Print binary tree in hierarchical way

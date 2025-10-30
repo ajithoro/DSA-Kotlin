@@ -10,9 +10,10 @@ fun main() {
     println(getTotalNumberOfNodes(binaryTreeWithParent))
 }
 
-open class TreeNode(val `val`: Int) {
-    var left: TreeNode? = null
+open class TreeNode(
+    val `val`: Int, var left: TreeNode? = null,
     var right: TreeNode? = null
+) {
 
     override fun toString(): String {
         val valueList = mutableListOf<Int?>()
