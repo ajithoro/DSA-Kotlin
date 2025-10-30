@@ -65,8 +65,7 @@ class BTreeNode(`val`: Int) : TreeNode(`val`) {
     }
 }
 
-class BTreeNodeWithParent(`val`: Int) : TreeNode(`val`) {
-    var parent: BTreeNodeWithParent? = null
+class BTreeNodeWithParent(`val`: Int, var parent: BTreeNodeWithParent? = null) : TreeNode(`val`) {
 
     override fun equals(other: Any?): Boolean {
         if (other !is BTreeNodeWithParent) return false
