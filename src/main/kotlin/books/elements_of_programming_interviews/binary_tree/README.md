@@ -10,7 +10,11 @@
 - 9.7 [Implement an inorder traversal without recursion](./9.7.kt)
 - 9.8 [Compute the kth node in an inOrder traversal](./9.8.kt)
 - 9.9 [Compute the successor](./9.9.kt)
+- 9.10 [Implement an inorder traversal whit constant space](./9.10.kt)
 - 9.11 [Reconstruct a binary tree from traversal data](./9.11.kt)
+- 9.12 [Reconstruct a binary tree from a preorder traversal with markers](./9.12.kt)
+- 9.13 [Compute the leaves of a binary tree](./9.13.kt)
+- 9.14 [Compute the exterior of a binary tree](./9.14.kt)
 ---
 - TODO()
 - Print binary tree in hierarchical way

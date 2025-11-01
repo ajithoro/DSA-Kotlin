@@ -15,3 +15,9 @@
 - 572\. Subtree of Another Tree
   - [Code](./IsSubtree.kt)
   - https://leetcode.com/problems/subtree-of-another-tree/
+- 101\. Symmetric Tree
+  - [Code](./IsSymmetric.kt)
+  - https://leetcode.com/problems/symmetric-tree/
+- 110\. Balanced Binary Tree
+  - [Code](./IsBalanced.kt)
+  - https://leetcode.com/problems/balanced-binary-tree/description/?envType=problem-list-v2&envId=binary-tree
