@@ -4,9 +4,10 @@ import common.binary_tree.TreeNode
 import kotlin.math.abs
 import kotlin.math.max
 
-class TreeNodeWithStatus(val node: TreeNode?, val height: Int, val isBalanced: Boolean)
 
 class Solution {
+    class TreeNodeWithStatus(val node: TreeNode?, val height: Int, val isBalanced: Boolean)
+
     fun isBalanced(root: TreeNode?): Boolean {
 
         return isBalancedHelper(root).isBalanced
