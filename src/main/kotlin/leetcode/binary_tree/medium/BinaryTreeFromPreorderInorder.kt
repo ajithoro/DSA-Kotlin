@@ -11,7 +11,7 @@ fun main() {
  * SC: O(n)
  */
 
-fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
+private fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
     if (preorder.isEmpty()) {
         return null
     }
@@ -29,7 +29,7 @@ fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
 
 }
 
-fun buildTreeHelper(
+private fun buildTreeHelper(
     preorder: IntArray,
     preorderStart: Int,
     preorderEnd: Int,

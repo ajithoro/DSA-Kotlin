@@ -1,13 +1,26 @@
 ### LeetCode medium
 
+- 98\. Validate Binary Search Tree
+    - [Code](./IsValidBST.kt)
+    - https://leetcode.com/problems/validate-binary-search-tree/
 - 102\. Binary Tree Level Order Traversal
     - [Code](./LevelOrderTraversal.kt)
-    - https://leetcode.com/problems/binary-tree-level-order-traversal/description/
-- 105\. Construct Binary Tree from Preorder and Inorder Traversal
-    - [Code](BinaryTreeFromPreorderInorder.kt)
-    - https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/
+    - https://leetcode.com/problems/binary-tree-level-order-traversal/
 - 103\. Binary Tree Zigzag Level Order Traversal
     - [Code](./ZigzagLevelOrder.kt)
-    - https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/description/
-
-
+    - https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/
+- 105\. Construct Binary Tree from Preorder and Inorder Traversal
+    - [Code](./BinaryTreeFromPreorderInorder.kt)
+    - https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
+- 106\. Construct Binary Tree from Inorder and Postorder Traversal
+    - [Code](./BinaryTreeFromInorderPostOrder.kt)
+    - https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/
+- 107\. Binary Tree Level Order Traversal II
+    - [Code](./LevelOrderTraversal2.kt)
+    - https://leetcode.com/problems/binary-tree-level-order-traversal-ii/
+- 230\. Kth Smallest Element in a BST
+    - [Code](./KthSmallestElement.kt)
+    - https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+- 235\. Lowest Common Ancestor of a Binary Search Tree
+    - [Code](./LowestCommonAncestorOfBST.kt)
+    - https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/

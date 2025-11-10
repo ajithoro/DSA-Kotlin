@@ -2,22 +2,34 @@
 
 - 94\. Binary Tree Inorder Traversal
     - [Code](./InOrderTraversal.kt)
-    - https://leetcode.com/problems/binary-tree-inorder-traversal/description/?source=submission-ac
+    - https://leetcode.com/problems/binary-tree-inorder-traversal/
 - 100\. Same Tree
-  - [Code](./IsSameTree.kt)
-  - https://leetcode.com/problems/same-tree/description/
+    - [Code](./IsSameTree.kt)
+    - https://leetcode.com/problems/same-tree/
+- 101\. Symmetric Tree
+    - [Code](./IsSymmetric.kt)
+    - https://leetcode.com/problems/symmetric-tree/
 - 104\. Maximum Depth of Binary Tree
-  - [Code](./MaxDepth.kt)
-  - https://leetcode.com/problems/maximum-depth-of-binary-tree/description/
+    - [Code](./MaxDepth.kt)
+    - https://leetcode.com/problems/maximum-depth-of-binary-tree/
+- 110\. Balanced Binary Tree
+    - [Code](./IsBalanced.kt)
+    - https://leetcode.com/problems/balanced-binary-tree/
+- 111\. Minimum Depth of Binary Tree
+    - [TODO](./MinimumDepthOfBinaryTree.kt)
+    - https://leetcode.com/problems/minimum-depth-of-binary-tree/
+- 144\. Binary Tree Preorder Traversal
+    - [TODO](./PreOrderTraversal.kt)
+    - https://leetcode.com/problems/binary-tree-preorder-traversal/
 - 226\. Invert Binary Tree
     - [Code](./InvertBinaryTree.kt)
     - https://leetcode.com/problems/invert-binary-tree/
+- 404\. Sum of Left Leaves
+    - [TODO](./SumOfLeftLeaves.kt)
+    - https://leetcode.com/problems/sum-of-left-leaves/
 - 572\. Subtree of Another Tree
-  - [Code](./IsSubtree.kt)
-  - https://leetcode.com/problems/subtree-of-another-tree/
-- 101\. Symmetric Tree
-  - [Code](./IsSymmetric.kt)
-  - https://leetcode.com/problems/symmetric-tree/
-- 110\. Balanced Binary Tree
-  - [Code](./IsBalanced.kt)
-  - https://leetcode.com/problems/balanced-binary-tree/description/?envType=problem-list-v2&envId=binary-tree
+    - [Code](./IsSubtree.kt)
+    - https://leetcode.com/problems/subtree-of-another-tree/
+- 700\. Search in a Binary Search Tree
+    - [TODO](./SearchInABinarySearchTree.kt)
+    - https://leetcode.com/problems/search-in-a-binary-search-tree/
