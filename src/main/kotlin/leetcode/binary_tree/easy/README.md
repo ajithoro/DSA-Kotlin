@@ -16,20 +16,26 @@
     - [Code](./IsBalanced.kt)
     - https://leetcode.com/problems/balanced-binary-tree/
 - 111\. Minimum Depth of Binary Tree
-    - [TODO](./MinimumDepthOfBinaryTree.kt)
+    - [Code](./MinimumDepthOfBinaryTree.kt)
     - https://leetcode.com/problems/minimum-depth-of-binary-tree/
 - 144\. Binary Tree Preorder Traversal
-    - [TODO](./PreOrderTraversal.kt)
+    - [Code](./PreOrderTraversal.kt)
     - https://leetcode.com/problems/binary-tree-preorder-traversal/
+- 145\. Binary Tree Postorder Traversal
+    - [Code](./BinaryTreePostOrder.kt)
+    - https://leetcode.com/problems/binary-tree-postorder-traversal/
 - 226\. Invert Binary Tree
     - [Code](./InvertBinaryTree.kt)
     - https://leetcode.com/problems/invert-binary-tree/
 - 404\. Sum of Left Leaves
-    - [TODO](./SumOfLeftLeaves.kt)
+    - [Code](./SumOfLeftLeaves.kt)
     - https://leetcode.com/problems/sum-of-left-leaves/
 - 572\. Subtree of Another Tree
     - [Code](./IsSubtree.kt)
     - https://leetcode.com/problems/subtree-of-another-tree/
+- 637\. Average of Levels in Binary Tree
+    - [Code](./AverageOfLevelsInBinaryTree.kt)
+    - https://leetcode.com/problems/average-of-levels-in-binary-tree/
 - 700\. Search in a Binary Search Tree
-    - [TODO](./SearchInABinarySearchTree.kt)
+    - [Code](./SearchInABinarySearchTree.kt)
     - https://leetcode.com/problems/search-in-a-binary-search-tree/
