@@ -3,7 +3,8 @@ package books.elements_of_programming_interviews.binary_search_tree
 import common.binary_tree.TreeNode
 
 fun main() {
-
+    println(rebuildBSTFromPreorder(listOf(5, 1, 2, 3, 4) + listOf(6, 7, 8)))
+    println(rebuildBSTFromPreorderII(listOf(5, 1, 2, 3, 4) + listOf(6, 7, 8)))
 }
 
 /**
@@ -24,8 +25,26 @@ fun main() {
  * corresponds to a balanced BST, the time complexity is given by B(n) = 2B(n/2) + O(n), which solves to O(nlog(n))
  *
  */
-private fun rebuildBSTFromPreorder(preorder: List<Int>): TreeNode?  {
-    return null
+private fun rebuildBSTFromPreorder(preorder: List<Int>): TreeNode? {
+    return rebuildBSTFromPreorderHelper(preorder, 0, preorder.size)
+}
+
+// Builds a BST from preorder.subList(start, end)
+private fun rebuildBSTFromPreorderHelper(
+    preorder: List<Int>,
+    start: Int,
+    end: Int
+): TreeNode? {
+    if (start >= end) {
+        return null
+    }
+    var transitionPoint = start + 1
+    while (transitionPoint < end && preorder[transitionPoint] < preorder[start]) {
+        transitionPoint++
+    }
+    val leftSubtree = rebuildBSTFromPreorderHelper(preorder, start + 1, transitionPoint)
+    val rightSubtree = rebuildBSTFromPreorderHelper(preorder, transitionPoint, end)
+    return TreeNode(preorder[start], leftSubtree, rightSubtree)
 }
 
 /**
@@ -38,6 +57,32 @@ private fun rebuildBSTFromPreorder(preorder: List<Int>): TreeNode?  {
  * TC: O(n) worst-case, since it performs a constant amount of work per node.
  * TODO() : do the same for postorder
  */
-private fun rebuildBSTFromPreorder2(preorder: List<Int>): TreeNode? {
-    return null
+
+private var rootIndex = 0
+private fun rebuildBSTFromPreorderII(preorder: List<Int>): TreeNode? {
+    rootIndex = 0
+    return rebuildBSTFromPreorderIIOnValueRange(preorder, Int.MIN_VALUE, Int.MAX_VALUE)
+}
+
+// Builds a BST on the subtree rooted at rootIndex from preorderSequences on keys in (lowerBound, upperBound)
+private fun rebuildBSTFromPreorderIIOnValueRange(
+    preorder: List<Int>,
+    lowerBound: Int,
+    upperBound: Int
+): TreeNode? {
+    if (rootIndex == preorder.size) {
+        return null
+    }
+
+    val rootValue = preorder[rootIndex]
+
+    if (rootValue !in lowerBound..upperBound) {
+        return null
+    }
+    rootIndex++
+    // Note that rebuildBSTFromPreorderIIOnValueRange updates rootIndex. So the order of following two calls are critical.
+    val leftSubtree = rebuildBSTFromPreorderIIOnValueRange(preorder, lowerBound, rootValue)
+    val rightSubtree = rebuildBSTFromPreorderIIOnValueRange(preorder, rootValue, upperBound)
+
+    return TreeNode(rootValue, leftSubtree, rightSubtree)
 }

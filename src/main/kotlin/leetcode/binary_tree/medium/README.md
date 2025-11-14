@@ -30,3 +30,6 @@
 - 515\. Find Largest Value in Each Tree Row
     - [Code](./LargestValueInEachTreeRow.kt)
     - https://leetcode.com/problems/find-largest-value-in-each-tree-row/
+- 889\. Construct Binary Tree from Preorder and Postorder Traversal
+    - [Code](./BinaryTreeFromPreorderPostorder.kt)
+    - https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/

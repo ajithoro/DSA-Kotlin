@@ -22,10 +22,10 @@ private fun buildTreeHelper(postOrderReversed: IntArray, postOrderStart: Int, po
     }
     val rootIndex = mapInOrderItemsToIndex[postOrderReversed[postOrderStart]] ?: -1
     val rootValue = postOrderReversed[postOrderStart]
-    val rightSubtreeSize = inOrderEnd - rootIndex
-    val leftSubtree = buildTreeHelper(postOrderReversed, postOrderStart + rightSubtreeSize,
+    val rightSubtreeSize = inOrderEnd - rootIndex - 1
+    val leftSubtree = buildTreeHelper(postOrderReversed, postOrderStart + 1 + rightSubtreeSize,
         postOrderEnd, inOrderStart, rootIndex, mapInOrderItemsToIndex)
-    val rightSubtree = buildTreeHelper(postOrderReversed, postOrderStart + 1, postOrderStart + rightSubtreeSize,
+    val rightSubtree = buildTreeHelper(postOrderReversed, postOrderStart + 1, postOrderStart + 1 + rightSubtreeSize,
         rootIndex + 1, inOrderEnd, mapInOrderItemsToIndex)
 
     val treeNode = TreeNode(rootValue)
