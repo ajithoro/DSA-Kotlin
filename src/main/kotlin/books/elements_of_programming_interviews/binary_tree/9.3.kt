@@ -13,6 +13,20 @@ fun main() {
 }
 
 /**
+ * Hint: When is the root the LCA?
+ *
+ * A brute force approach is to see if the nodes are in different immediate subtrees of the root, or if one of the nodes
+ * is the root. In this case, the root must be the LCA. If both nodes are in the left subtree of the root, or the right
+ * subtree of the root, we recurse on that subtree. The TC is O(n^2), where n is the number of nodes. The worst-case is
+ * a skewed tree with the two nodes at the bottom of the tree.
+ *
+ * The insight to a better TC is that we do not need to perform multiple passes. If the two nodes are in a subtree, we
+ * can compute the LCA directly, instead of simply returning a Boolean indicating that nodes are in that subtree. The
+ * program below returns an object with two fields, the first is an integer indicating how many of the two nodes were
+ * present in that subtree, and the second is their LCA, if both nodes were present.
+ *
+ * This algo is structurally similar to a recursive post-order traversal, and the complexities are the same.
+ *
  * Recursive
  * TC:O(n)
  * SC:O(h)

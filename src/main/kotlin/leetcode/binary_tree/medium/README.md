@@ -27,6 +27,9 @@
 - 235\. Lowest Common Ancestor of a Binary Search Tree
     - [Code](./LowestCommonAncestorOfBST.kt)
     - https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+- 236\. Lowest Common Ancestor of a Binary Tree
+    - [Code](./LCAOfBinaryTree.kt)
+    - https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
 - 515\. Find Largest Value in Each Tree Row
     - [Code](./LargestValueInEachTreeRow.kt)
     - https://leetcode.com/problems/find-largest-value-in-each-tree-row/

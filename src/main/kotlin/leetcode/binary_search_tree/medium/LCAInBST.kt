@@ -28,7 +28,7 @@ fun main() {
  * TC: O(h)
  * SC: O(1)
  */
-fun lowestCommonAncestor(root: TreeNode?, p: TreeNode?, q: TreeNode?): TreeNode? {
+private fun lowestCommonAncestor(root: TreeNode?, p: TreeNode?, q: TreeNode?): TreeNode? {
     if (root == null) {
         return root
     }

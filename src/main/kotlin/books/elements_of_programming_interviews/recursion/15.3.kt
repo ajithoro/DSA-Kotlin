@@ -36,10 +36,8 @@ private fun solveNQueens(
 ) {
     if (row == nQueens) {
         // All queens are legally placed.
-        val list = mutableListOf<Int>()
-        list.addAll(colPlacement)
         // we add a copy since subsequent calls modify colPlacement
-        result.add(list)
+        result.add(colPlacement.toList())
     } else {
         for (column in 0..<nQueens) {
             colPlacement.add(column)
