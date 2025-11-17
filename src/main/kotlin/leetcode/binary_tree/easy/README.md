@@ -39,3 +39,9 @@
 - 700\. Search in a Binary Search Tree
     - [Code](./SearchInABinarySearchTree.kt)
     - https://leetcode.com/problems/search-in-a-binary-search-tree/
+- 872\. Leaf-Similar Trees
+    - [Code](./LeafSimilarTrees.kt)
+    - https://leetcode.com/problems/leaf-similar-trees/
+- 2331\. Evaluate Boolean Binary Tree
+    - [Code](./EvaluateBooleanBinaryTree.kt)
+    - https://leetcode.com/problems/evaluate-boolean-binary-tree/
