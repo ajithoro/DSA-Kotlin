@@ -6,4 +6,5 @@
 - 15.3 [Generate all non-attacking placements of n queens](./15.3.kt)
 - 15.4 [Generate permutations](./15.4.kt)
 - 15.5 [Generate the power set](./15.5.kt)
+- 15.6 [Generate all subsets of size k](./15.6.kt)
 - 15.9 [Generate binary trees](./15.9.kt)
