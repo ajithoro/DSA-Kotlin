@@ -42,6 +42,9 @@
 - 872\. Leaf-Similar Trees
     - [Code](./LeafSimilarTrees.kt)
     - https://leetcode.com/problems/leaf-similar-trees/
+- 938\. Range Sum of BST
+    - [Code](./RangeSumOfBST.kt)
+    - https://leetcode.com/problems/range-sum-of-bst/
 - 965\. Univalued Binary Tree
     - [Code](./UnivalBinaryTree.kt)
     - https://leetcode.com/problems/univalued-binary-tree/
