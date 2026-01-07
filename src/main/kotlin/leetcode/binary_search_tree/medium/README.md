@@ -9,4 +9,7 @@
 - 230\. Kth Smallest Element in a BST
     - [Code](KthSmallestElement.kt)
     - https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+- 894\. All Possible Full Binary Trees
+    - [Code](./AllPossibleFullBinaryTrees.kt)
+    - https://leetcode.com/problems/all-possible-full-binary-trees/
 
