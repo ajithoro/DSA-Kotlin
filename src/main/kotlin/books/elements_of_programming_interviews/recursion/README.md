@@ -7,4 +7,6 @@
 - 15.4 [Generate permutations](./15.4.kt)
 - 15.5 [Generate the power set](./15.5.kt)
 - 15.6 [Generate all subsets of size k](./15.6.kt)
+- 15.7 [Generate strings of matched parens](./15.7.kt)
+- 15.8 [Generate palindromic decompositions](./15.8.kt)
 - 15.9 [Generate binary trees](./15.9.kt)
