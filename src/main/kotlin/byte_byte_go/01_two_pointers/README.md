@@ -1,2 +1,5 @@
 - 01.1 [Pair sum sorted](./01.1.kt)
 - 01.2 [Triplet sum](./01.2.kt)
+- 01.3 [Is palindrome valid](./01.3.kt)
+- 01.4 [Largest container](./01.4.kt)
+- 01.5 [Shift zeros to the end](./01.5.kt)
