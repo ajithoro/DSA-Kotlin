@@ -1,0 +1,2 @@
+- 02.1 [Pair sum - unsorted](./02.1.kt)
+- 02.2 [Verify sudoku board](./02.2.kt)
