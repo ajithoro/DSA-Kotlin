@@ -1,0 +1,5 @@
+package notes.design_patterns.book_head_first.`01_intro_to_design_patterns`.duck
+
+interface FlyBehavior {
+    fun fly()
+}
