@@ -1,0 +1,3 @@
+- 73\. Set Matrix Zeroes
+    - [Code](./SetMatrixZero.kt)
+    - https://leetcode.com/problems/set-matrix-zeroes/description/?envType=problem-list-v2&envId=hash-table
