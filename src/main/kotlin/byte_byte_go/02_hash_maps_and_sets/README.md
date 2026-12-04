@@ -1,3 +1,3 @@
 - 02.1 [Pair sum - unsorted](./02.1.kt)
 - 02.2 [Verify sudoku board](./02.2.kt)
-- 02.3 [Zero Stripping](./02.3.kt) pending
+- 02.3 [Zero Stripping](./02.3.kt)
