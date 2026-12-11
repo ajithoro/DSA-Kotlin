@@ -4,4 +4,6 @@
 - 36\. Valid Sudoku 
     - [Code](./ValidSudoku.kt)
     - https://leetcode.com/problems/valid-sudoku/description/?envType=problem-list-v2&envId=hash-table
-
+128. Longest Consecutive Sequence
+     - [Code](./LongestConsecutiveSequence.kt)
+     - https://leetcode.com/problems/longest-consecutive-sequence/description/?envType=problem-list-v2&envId=hash-table
