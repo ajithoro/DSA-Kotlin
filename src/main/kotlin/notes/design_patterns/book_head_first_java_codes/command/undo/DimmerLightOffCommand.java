@@ -1,0 +1,20 @@
+package notes.design_patterns.book_head_first_java_codes.command.undo;
+
+public class DimmerLightOffCommand implements Command {
+	Light light;
+	int prevLevel;
+
+	public DimmerLightOffCommand(Light light) {
+		this.light = light;
+		prevLevel = 100;
+	}
+
+	public void execute() {
+		prevLevel = light.getLevel();
+		light.off();
+	}
+
+	public void undo() {
+		light.dim(prevLevel);
+	}
+}
