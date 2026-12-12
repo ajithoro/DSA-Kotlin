@@ -2,3 +2,4 @@
 - 02.2 [Verify sudoku board](./02.2.kt)
 - 02.3 [Zero Stripping](./02.3.kt)
 - 02.4 [Longest chain of consecutive numbers](./02.4.kt)
+- 02.5 [Geometric sequence triplets](./02.5.kt)
