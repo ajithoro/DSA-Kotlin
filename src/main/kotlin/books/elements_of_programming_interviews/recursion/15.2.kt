@@ -8,16 +8,19 @@ fun main() {
 /**
  * Hint: Use recursion
  *
- * For a 7-digit phone number, the brute-force approach is to form 7 ranges of characters, one for each digit. We use
- * 7 nested for-loops where the iteration variables corresponds to the 7 ranges to enumerate all possible mnemonics. The
- * drawbacks of such an approach are its repetitiveness in code and its inflexibility.
- * As a general rule, any such enumeration is best computed using recursion. The execution path is very similar to that
+ * For a 7-digit phone number, the brute-force approach is to form 7 ranges of characters,
+ * one for each digit. We use 7 nested for-loops where the iteration variables corresponds
+ * to the 7 ranges to enumerate all possible mnemonics. The drawbacks of such an approach
+ * are its repetitiveness in code and its inflexibility. As a general rule, any such
+ * enumeration is best computed using recursion. The execution path is very similar to that
  * of the brute-force approach, but the compiler handles the looping.
  *
- * Since there are no more than 4 possible characters for each digit, the number of recursive calls, T(n), satisfies
- * T(n)<=4T(n-1), where n is the number of digits in the number. This solves to T(n) = O(4^n). For the function calls
- * that entail recursion, the time spent within the function, not including the recursive calls, is O(1). Each base
- * case entails making a copy of a string and adding it to the result. Since each such string has length n, each base
+ * Since there are no more than 4 possible characters for each digit, the number of
+ * recursive calls, T(n), satisfies T(n)<=4T(n-1), where n is the number of digits
+ * in the number. This solves to T(n) = O(4^n). For the function calls
+ * that entail recursion, the time spent within the function, not including the
+ * recursive calls, is O(1). Each base case entails making a copy of a string and adding
+ * it to the result. Since each such string has length n, each base
  * case takes time O(n). Therefore, the time complexity is O((4^n)n)
  */
 

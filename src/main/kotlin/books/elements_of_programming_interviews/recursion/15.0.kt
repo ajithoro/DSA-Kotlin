@@ -15,10 +15,11 @@ fun main() {
  * gcd(x, y) = gcd(x, y-x)
  * gcd(x, y) = gcd(x, y%x)
  *
- * Since with each recursive step one of the arguments is at least halved, it means that the time complexity is
- * O(log max(x,y)). Put another way, TC is O(n), where n is the number of bits needed to represent the inputs. The SC is
- * also O(n), which is the maximum depth of the function call stack. (it is easy to replace with a loop, thereby reducing
- * the SC to O(1))
+ * Since with each recursive step one of the arguments is at least halved,
+ * it means that the time complexity is O(log max(x,y)). Put another way,
+ * TC is O(n), where n is the number of bits needed to represent the inputs. The SC is
+ * also O(n), which is the maximum depth of the function call stack. (it is easy
+ * to replace with a loop, thereby reducing the SC to O(1))
  */
 fun gcd(x: Int, y: Int): Int {
     val a = max(x, y)
