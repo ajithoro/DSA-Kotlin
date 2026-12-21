@@ -49,7 +49,7 @@ fun kthLastNodeRemoval(head: ListNode?, k: Int): ListNode? {
         trailer = trailer?.next
     }
 
-    trailer?.next = trailer?.next?.next
+    trailer?.next = trailer.next?.next
 
     return dummyNode.next
 }
