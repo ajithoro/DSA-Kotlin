@@ -10,13 +10,17 @@ fun main() {
     printLinkedList(linkedListIntersection(pair?.first, pair?.second))
 }
 
+/**
+ * TC: O(n+m)
+ * SC: O(1)
+ */
 fun linkedListIntersection(headA: ListNode?, headB: ListNode?): ListNode? {
     var pointerA = headA
     var pointerB = headB
 
     while (pointerA != pointerB) {
-        pointerA = if (pointerA?.next != null) pointerA.next else headB
-        pointerB = if (pointerB?.next != null) pointerB.next else headA
+        pointerA = if (pointerA != null) pointerA.next else headB
+        pointerB = if (pointerB != null) pointerB.next else headA
     }
 
     return pointerA
