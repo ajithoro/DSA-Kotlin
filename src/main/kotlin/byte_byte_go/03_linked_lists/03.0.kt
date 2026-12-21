@@ -30,7 +30,7 @@ fun createLinkedList(nums: IntArray): ListNode? {
 
 fun printLinkedList(head: ListNode?): String {
     if (head == null) {
-        return ""
+        return "null"
     }
     var currentNode = head
     val result = mutableListOf<Int>()
