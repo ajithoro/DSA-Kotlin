@@ -1,2 +1,2 @@
-# DSA-Kotlin
+# DSA-in-Kotlin
 DSA in Kotlin
