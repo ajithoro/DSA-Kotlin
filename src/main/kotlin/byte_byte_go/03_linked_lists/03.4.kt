@@ -18,6 +18,11 @@ fun main() {
 
 }
 
+/**
+ * TC: O(1)
+ * SC: O(n)
+ */
+
 class LRUCache(capacity: Int) {
 
     val capacity = capacity

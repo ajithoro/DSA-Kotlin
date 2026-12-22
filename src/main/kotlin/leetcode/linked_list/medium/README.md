@@ -1,0 +1,2 @@
+- 146 [LRU Cache](./LRUCache.kt)
+    - https://leetcode.com/problems/lru-cache/description/?envType=problem-list-v2&envId=linked-list
